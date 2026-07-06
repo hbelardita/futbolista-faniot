@@ -1,0 +1,38 @@
+schema: spec-driven
+strict_tdd: false
+
+context: |
+  Tech stack: PlatformIO, ESP32, C++
+  Architecture: Embedded PlatformIO Project Structure
+  Testing: PlatformIO Unit Testing Framework
+  Style: C++ Embedded Coding Conventions
+
+testing:
+  test_runner: "pio test"
+  quality_tools:
+    linter: "pio check"
+    formatter: "clang-format"
+
+rules:
+  proposal:
+    - Include hardware/pinout constraints
+    - Include power and memory impact estimation
+  specs:
+    - Use Given/When/Then for scenarios where possible
+    - Define hardware inputs and outputs explicitly
+  design:
+    - Include schematic / block diagrams or connection diagrams if applicable
+    - Document pin mapping and hardware interfaces (SPI, I2C, UART)
+  tasks:
+    - Group by hardware integration, logic development, and testing
+    - Keep tasks completable in one session
+  apply:
+    - Follow existing C++ patterns
+    tdd: false
+    test_command: "pio test"
+  verify:
+    test_command: "pio test"
+    build_command: "pio run"
+    coverage_threshold: 0
+  archive:
+    - Ensure code builds and unit tests pass before archiving
