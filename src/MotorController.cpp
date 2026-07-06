@@ -45,6 +45,11 @@ void MotorController::setSpeed(uint8_t speedPercent) {
         analogWrite(_ena, pwmVal);
         analogWrite(_enb, pwmVal);
     }
+#if defined(DEBUG_MOTOR) && !defined(UNIT_TEST)
+    Serial.print("[DEBUG] Speed set to: ");
+    Serial.print(_speedPercent);
+    Serial.println("%");
+#endif
 }
 
 void MotorController::applyMovement(uint8_t in1Val, uint8_t in2Val, 
@@ -64,4 +69,17 @@ void MotorController::applyMovement(uint8_t in1Val, uint8_t in2Val,
     }
     analogWrite(_ena, pwmVal);
     analogWrite(_enb, pwmVal);
+
+#if defined(DEBUG_MOTOR) && !defined(UNIT_TEST)
+    Serial.print("[DEBUG] Motor action: ");
+    Serial.print(dir);
+    Serial.print(" | PWM: ");
+    Serial.print(pwmVal);
+    Serial.print(" | Pins IN1-4: ");
+    Serial.print(in1Val);
+    Serial.print(in2Val);
+    Serial.print(in3Val);
+    Serial.println(in4Val);
+#endif
 }
+
