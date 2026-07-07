@@ -1,59 +1,67 @@
 #ifndef UNIT_TEST
 
 #include <Arduino.h>
-#include <BluetoothSerial.h>
 #include "MotorController.h"
 
-// Pin mappings from design.md:
-// Left Motor: ENA=32, IN1=33, IN2=25
-// Right Motor: ENB=23, IN3=19, IN4=18
-MotorController motor(32, 33, 25, 23, 19, 18);
-BluetoothSerial SerialBT;
+// Pin mappings for Arduino Nano:
+// Left Motor: ENA=9, IN1=2, IN2=4
+// Right Motor: ENB=10, IN3=7, IN4=8
+MotorController motor(9, 2, 4, 10, 7, 8);
 
 void setup() {
-    Serial.begin(115200);
+    Serial.begin(9600);
     motor.begin();
-    
-    if (!SerialBT.begin("FutbolRobot")) {
-        Serial.println("An error occurred initializing Bluetooth");
-    } else {
-        Serial.println("Bluetooth initialized. Device name: FutbolRobot");
-    }
+#ifdef DEBUG_MOTOR
+    Serial.println("Init 9600");
+#endif
 }
 
 void loop() {
-    if (SerialBT.available()) {
-        char cmd = SerialBT.read();
+    if (Serial.available()) {
+        char cmd = Serial.read();
         
         // Handle movement commands
         if (cmd == 'F') {
             motor.forward();
-            Serial.println("Command: Forward");
+#ifdef DEBUG_MOTOR
+            Serial.println("F");
+#endif
         } else if (cmd == 'B') {
             motor.backward();
-            Serial.println("Command: Backward");
+#ifdef DEBUG_MOTOR
+            Serial.println("B");
+#endif
         } else if (cmd == 'L') {
             motor.turnLeft();
-            Serial.println("Command: Turn Left");
+#ifdef DEBUG_MOTOR
+            Serial.println("L");
+#endif
         } else if (cmd == 'R') {
             motor.turnRight();
-            Serial.println("Command: Turn Right");
+#ifdef DEBUG_MOTOR
+            Serial.println("R");
+#endif
         } else if (cmd == 'S') {
             motor.stop();
-            Serial.println("Command: Stop");
+#ifdef DEBUG_MOTOR
+            Serial.println("S");
+#endif
         }
         // Handle speed commands: '0' to '9' map to 0% to 90%
         else if (cmd >= '0' && cmd <= '9') {
             uint8_t speed = (cmd - '0') * 10;
             motor.setSpeed(speed);
-            Serial.print("Command: Speed ");
-            Serial.print(speed);
-            Serial.println("%");
+#ifdef DEBUG_MOTOR
+            Serial.print("V:");
+            Serial.println(speed);
+#endif
         }
         // Handle speed command 'q' maps to 100%
         else if (cmd == 'q') {
             motor.setSpeed(100);
-            Serial.println("Command: Speed 100%");
+#ifdef DEBUG_MOTOR
+            Serial.println("V:100");
+#endif
         }
         // Any other characters are rejected as noise (ignored)
     }

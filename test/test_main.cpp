@@ -58,19 +58,19 @@ void tearDown(void) {
 }
 
 void test_pin_modes_on_begin(void) {
-    MotorController motor(32, 33, 25, 23, 19, 18);
+    MotorController motor(9, 2, 4, 10, 7, 8);
     motor.begin();
     
-    TEST_ASSERT_EQUAL(OUTPUT, mockPinMode[32]);
-    TEST_ASSERT_EQUAL(OUTPUT, mockPinMode[33]);
-    TEST_ASSERT_EQUAL(OUTPUT, mockPinMode[25]);
-    TEST_ASSERT_EQUAL(OUTPUT, mockPinMode[23]);
-    TEST_ASSERT_EQUAL(OUTPUT, mockPinMode[19]);
-    TEST_ASSERT_EQUAL(OUTPUT, mockPinMode[18]);
+    TEST_ASSERT_EQUAL(OUTPUT, mockPinMode[9]);
+    TEST_ASSERT_EQUAL(OUTPUT, mockPinMode[2]);
+    TEST_ASSERT_EQUAL(OUTPUT, mockPinMode[4]);
+    TEST_ASSERT_EQUAL(OUTPUT, mockPinMode[10]);
+    TEST_ASSERT_EQUAL(OUTPUT, mockPinMode[7]);
+    TEST_ASSERT_EQUAL(OUTPUT, mockPinMode[8]);
 }
 
 void test_forward_movement(void) {
-    MotorController motor(32, 33, 25, 23, 19, 18);
+    MotorController motor(9, 2, 4, 10, 7, 8);
     motor.begin();
     motor.setSpeed(80);
     motor.forward();
@@ -78,18 +78,18 @@ void test_forward_movement(void) {
     TEST_ASSERT_EQUAL('F', motor.getDirection());
     TEST_ASSERT_EQUAL(80, motor.getSpeed());
     
-    TEST_ASSERT_EQUAL(HIGH, mockDigitalWriteVal[33]);
-    TEST_ASSERT_EQUAL(LOW, mockDigitalWriteVal[25]);
-    TEST_ASSERT_EQUAL(HIGH, mockDigitalWriteVal[19]);
-    TEST_ASSERT_EQUAL(LOW, mockDigitalWriteVal[18]);
+    TEST_ASSERT_EQUAL(HIGH, mockDigitalWriteVal[2]);
+    TEST_ASSERT_EQUAL(LOW, mockDigitalWriteVal[4]);
+    TEST_ASSERT_EQUAL(HIGH, mockDigitalWriteVal[7]);
+    TEST_ASSERT_EQUAL(LOW, mockDigitalWriteVal[8]);
     
     // PWM speed mapping: 80 * 255 / 100 = 204
-    TEST_ASSERT_EQUAL(204, mockAnalogWriteVal[32]);
-    TEST_ASSERT_EQUAL(204, mockAnalogWriteVal[23]);
+    TEST_ASSERT_EQUAL(204, mockAnalogWriteVal[9]);
+    TEST_ASSERT_EQUAL(204, mockAnalogWriteVal[10]);
 }
 
 void test_stop_movement(void) {
-    MotorController motor(32, 33, 25, 23, 19, 18);
+    MotorController motor(9, 2, 4, 10, 7, 8);
     motor.begin();
     motor.setSpeed(80);
     motor.forward();
@@ -98,28 +98,28 @@ void test_stop_movement(void) {
     TEST_ASSERT_EQUAL('S', motor.getDirection());
     TEST_ASSERT_EQUAL(80, motor.getSpeed());
     
-    TEST_ASSERT_EQUAL(LOW, mockDigitalWriteVal[33]);
-    TEST_ASSERT_EQUAL(LOW, mockDigitalWriteVal[25]);
-    TEST_ASSERT_EQUAL(LOW, mockDigitalWriteVal[19]);
-    TEST_ASSERT_EQUAL(LOW, mockDigitalWriteVal[18]);
+    TEST_ASSERT_EQUAL(LOW, mockDigitalWriteVal[2]);
+    TEST_ASSERT_EQUAL(LOW, mockDigitalWriteVal[4]);
+    TEST_ASSERT_EQUAL(LOW, mockDigitalWriteVal[7]);
+    TEST_ASSERT_EQUAL(LOW, mockDigitalWriteVal[8]);
     
-    TEST_ASSERT_EQUAL(0, mockAnalogWriteVal[32]);
-    TEST_ASSERT_EQUAL(0, mockAnalogWriteVal[23]);
+    TEST_ASSERT_EQUAL(0, mockAnalogWriteVal[9]);
+    TEST_ASSERT_EQUAL(0, mockAnalogWriteVal[10]);
 }
 
 void test_set_speed_while_stopped(void) {
-    MotorController motor(32, 33, 25, 23, 19, 18);
+    MotorController motor(9, 2, 4, 10, 7, 8);
     motor.begin();
     motor.stop();
     motor.setSpeed(50);
     
     TEST_ASSERT_EQUAL(50, motor.getSpeed());
-    TEST_ASSERT_EQUAL(0, mockAnalogWriteVal[32]);
-    TEST_ASSERT_EQUAL(0, mockAnalogWriteVal[23]);
+    TEST_ASSERT_EQUAL(0, mockAnalogWriteVal[9]);
+    TEST_ASSERT_EQUAL(0, mockAnalogWriteVal[10]);
 }
 
 void test_safe_transition_logic(void) {
-    MotorController motor(32, 33, 25, 23, 19, 18);
+    MotorController motor(9, 2, 4, 10, 7, 8);
     motor.begin();
     motor.setSpeed(80);
     
